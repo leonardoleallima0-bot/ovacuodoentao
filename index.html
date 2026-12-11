@@ -20,52 +20,22 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            text-align: center;
         }
 
-        #relogio {
-            font-size: clamp(55px, 13vw, 140px);
+        #mensagem {
+            font-size: clamp(24px, 5vw, 48px);
             font-weight: 400;
-            letter-spacing: -5px;
-            font-variant-numeric: tabular-nums;
+            padding: 20px;
         }
     </style>
 </head>
 
 <body>
 
-    <div id="relogio">00:00:00</div>
-
-    <script>
-        function atualizarRelogio() {
-            const agora = new Date();
-
-            const inicio = new Date(agora);
-            inicio.setHours(10, 45, 0, 0);
-
-            if (agora < inicio) {
-                inicio.setDate(inicio.getDate() - 1);
-            }
-
-            let segundos = Math.floor(
-                (agora - inicio) / 1000
-            );
-
-            const horas = Math.floor(segundos / 3600);
-            segundos %= 3600;
-
-            const minutos = Math.floor(segundos / 60);
-            segundos %= 60;
-
-            const formatar = valor =>
-                String(valor).padStart(2, '0');
-
-            document.getElementById('relogio').textContent =
-                `${formatar(horas)}:${formatar(minutos)}:${formatar(segundos)}`;
-        }
-
-        atualizarRelogio();
-        setInterval(atualizarRelogio, 1000);
-    </script>
+    <div id="mensagem">
+        Ele respondeu após 9 horas 27 minutos e 33 segundos!
+    </div>
 
 </body>
 </html>
