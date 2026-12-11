@@ -2,126 +2,123 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Vácuo do Então</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Vácuo do Então</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        body {
-            background: #090909;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            overflow: hidden;
-        }
+body {
+    margin: 0;
+    background: #050505;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
 
-        #mensagem {
-            font-size: clamp(28px, 6vw, 75px);
-            font-weight: 900;
-            padding: 30px;
-            line-height: 1.4;
-            animation: pulsar 1.2s infinite ease-in-out,
-                       piscar 2s infinite;
-            background: linear-gradient(
-                90deg,
-                #ff0000,
-                #ff9900,
-                #ffff00,
-                #00ff00,
-                #00ffff,
-                #0066ff,
-                #ff00ff,
-                #ff0000
-            );
-            background-size: 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: pulsar 1.2s infinite ease-in-out,
-                       cores 4s linear infinite,
-                       piscar 2s infinite;
-            filter: drop-shadow(0 0 12px #ff00ff);
-        }
+#mensagem {
+    text-align: center;
+    font-size: clamp(27px, 6vw, 75px);
+    font-weight: 900;
+    line-height: 1.5;
+    padding: 20px;
+    z-index: 2;
+}
 
-        @keyframes pulsar {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.12);
-            }
-        }
+.letra {
+    display: inline-block;
+    animation: festa 0.8s infinite alternate;
+    animation-delay: calc(var(--i) * 0.08s);
+}
 
-        @keyframes cores {
-            from {
-                background-position: 0%;
-                filter: hue-rotate(0deg) drop-shadow(0 0 15px #ff00ff);
-            }
-            to {
-                background-position: 400%;
-                filter: hue-rotate(360deg) drop-shadow(0 0 25px #00ffff);
-            }
-        }
+@keyframes festa {
+    0% {
+        color: #ff004c;
+        transform: scale(1) rotate(-5deg);
+        text-shadow: 0 0 5px #ff004c;
+    }
+    25% {
+        color: #ffff00;
+        text-shadow: 0 0 25px #ffff00;
+    }
+    50% {
+        color: #00ffcc;
+        transform: scale(1.3) rotate(5deg);
+        text-shadow: 0 0 30px #00ffcc;
+    }
+    75% {
+        color: #ff00ff;
+        text-shadow: 0 0 25px #ff00ff;
+    }
+    100% {
+        color: #ffffff;
+        transform: scale(1) rotate(-5deg);
+        text-shadow: 0 0 20px white;
+    }
+}
 
-        @keyframes piscar {
-            0%, 100% { opacity: 1; }
-            45% { opacity: 1; }
-            50% { opacity: 0.65; }
-            55% { opacity: 1; }
-        }
+.confete {
+    position: fixed;
+    top: -30px;
+    font-size: 25px;
+    animation: cair linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
 
-        body::before {
-            content: "✨ 🎉 ⭐ 🎊 ✨ 🎈 🎉 ⭐ 🎊";
-            position: fixed;
-            top: 8%;
-            left: 0;
-            width: 100%;
-            font-size: clamp(20px, 4vw, 40px);
-            text-align: center;
-            animation: flutuar 2s infinite alternate;
-        }
+@keyframes cair {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
 
-        body::after {
-            content: "🎊 🎈 ✨ ⭐ 🎉 🎊 🎈 ✨";
-            position: fixed;
-            bottom: 8%;
-            left: 0;
-            width: 100%;
-            font-size: clamp(20px, 4vw, 40px);
-            text-align: center;
-            animation: flutuar 1.5s infinite alternate-reverse;
-        }
-
-        @keyframes flutuar {
-            from { transform: translateY(-10px) rotate(-2deg); }
-            to { transform: translateY(10px) rotate(2deg); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
-    </style>
+</style>
 </head>
 
 <body>
 
-    <div id="mensagem">
-        Ele respondeu após<br>
-        9 horas 27 minutos<br>
-        e 33 segundos!
-    </div>
+<div id="mensagem"></div>
+
+<script>
+const frase = "Ele respondeu após 9 horas 27 minutos e 33 segundos!";
+const mensagem = document.getElementById("mensagem");
+
+[...frase].forEach((letra, i) => {
+    const span = document.createElement("span");
+    span.className = "letra";
+    span.style.setProperty("--i", i);
+    span.innerHTML = letra === " " ? "&nbsp;" : letra;
+    mensagem.appendChild(span);
+});
+
+// Chuva de confetes
+const emojis = ["🎉", "🎊", "⭐", "✨", "🎈", "🥳"];
+
+function criarConfete() {
+    const confete = document.createElement("div");
+    confete.className = "confete";
+    confete.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+    confete.style.left = Math.random() * 100 + "vw";
+    confete.style.animationDuration = (3 + Math.random() * 5) + "s";
+    confete.style.fontSize = (15 + Math.random() * 30) + "px";
+
+    document.body.appendChild(confete);
+
+    setTimeout(() => confete.remove(), 8000);
+}
+
+setInterval(criarConfete, 150);
+</script>
 
 </body>
 </html>
