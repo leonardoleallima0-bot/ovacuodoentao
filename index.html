@@ -1,31 +1,71 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Primeiro Site</title>
+    <title>Tempo desde 10:45</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #090909;
-            color: white;
+            background: #090909;
+            color: #ffffff;
             font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
         }
 
-        h1 {
-            font-size: 48px;
+        #relogio {
+            font-size: clamp(55px, 13vw, 140px);
+            font-weight: 400;
+            letter-spacing: -5px;
+            font-variant-numeric: tabular-nums;
         }
     </style>
 </head>
+
 <body>
 
-    <h1>Bem-vindo ao meu site!</h1>
+    <div id="relogio">00:00:00</div>
+
+    <script>
+        function atualizarRelogio() {
+            const agora = new Date();
+
+            const inicio = new Date(agora);
+            inicio.setHours(10, 45, 0, 0);
+
+            if (agora < inicio) {
+                inicio.setDate(inicio.getDate() - 1);
+            }
+
+            let segundos = Math.floor(
+                (agora - inicio) / 1000
+            );
+
+            const horas = Math.floor(segundos / 3600);
+            segundos %= 3600;
+
+            const minutos = Math.floor(segundos / 60);
+            segundos %= 60;
+
+            const formatar = valor =>
+                String(valor).padStart(2, '0');
+
+            document.getElementById('relogio').textContent =
+                `${formatar(horas)}:${formatar(minutos)}:${formatar(segundos)}`;
+        }
+
+        atualizarRelogio();
+        setInterval(atualizarRelogio, 1000);
+    </script>
 
 </body>
 </html>
